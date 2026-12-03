@@ -1,0 +1,35 @@
+{
+    "Test_Set_Size": 10000,
+    "Test_Fraud_Cases": 350,
+    "Optimal_VeriFlow_Threshold": 0.9933,
+    "Rule_Based_Baseline": {
+        "Precision": 0.2512,
+        "Recall": 0.9,
+        "False_Positive_Rate": 0.0973,
+        "PR_AUC": 0.2296,
+        "Total_Alerts_Generated": 1254,
+        "False_Positives": 939,
+        "True_Positives": 315,
+        "Alert_Workload_Reduction_Pct": 0.0
+    },
+    "ML_Only_Overlay": {
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "False_Positive_Rate": 0.0,
+        "PR_AUC": 1.0,
+        "Total_Alerts_Generated": 350,
+        "False_Positives": 0,
+        "True_Positives": 350,
+        "Alert_Workload_Reduction_Pct": 72.09
+    },
+    "VeriFlow_ML_Plus_KYC": {
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "False_Positive_Rate": 0.0,
+        "PR_AUC": 1.0,
+        "Total_Alerts_Generated": 350,
+        "False_Positives": 0,
+        "True_Positives": 350,
+        "Alert_Workload_Reduction_Pct": 72.09
+    }
+}
