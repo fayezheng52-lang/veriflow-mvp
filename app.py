@@ -238,7 +238,7 @@ elif view == "KYC Investigator Dashboard":
                     "Reason_Code": "FIN-2026-SCAMCENTERS / Synthetic Identity",
                 })
                 st.toast(f"{selected_cust} escalated to SAR and logged for audit.")
-        wwith action_col2:
+        with action_col2:
             if st.button("✅ Clear & Suppress False Positive", use_container_width=True):
                 st.session_state.audit_log.append({
                     "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
