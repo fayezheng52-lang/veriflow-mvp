@@ -71,6 +71,7 @@ if use_kyc_multiplier:
     df_view["Active_Risk_Score"] = df_view["Combined_Risk_Score"]
 else:
     df_view["Active_Risk_Score"] = df_view["ML_Fraud_Prob"]
+    df_view["Onboarding_Risk_Multiplier"] = 1.00
 
 df_view["Active_Alert"] = (df_view["Active_Risk_Score"] >= risk_threshold).astype(int)
 
