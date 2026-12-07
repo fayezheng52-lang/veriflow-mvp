@@ -34,6 +34,9 @@ if df is None:
 if "audit_log" not in st.session_state:
     st.session_state.audit_log = []
 
+if "cleared_customers" not in st.session_state:
+    st.session_state.cleared_customers = set()
+
 # ==========================================
 # SIDEBAR NAVIGATION & CONTROLS
 # ==========================================
@@ -74,6 +77,7 @@ else:
     df_view["Onboarding_Risk_Multiplier"] = 1.00
 
 df_view["Active_Alert"] = (df_view["Active_Risk_Score"] >= risk_threshold).astype(int)
+df_view.loc[df_view["Customer_ID"].isin(st.session_state.cleared_customers), "Active_Alert"] = 0
 
 # ==========================================
 # VIEW 1: TRANSACTION ALERT QUEUE
@@ -105,7 +109,7 @@ if view == "Transaction Alert Queue":
     with filter_col2:
         selected_kyc_filter = st.selectbox("Filter by KYC Profile:", ["All", "AI", "Real"])
 
-    queue_df = df_view.copy()
+    queue_df = df_view[~df_view["Customer_ID"].isin(st.session_state.cleared_customers)].copy()
     if show_only_alerts:
         queue_df = queue_df[queue_df["Active_Alert"] == 1]
     if selected_kyc_filter != "All":
@@ -234,7 +238,7 @@ elif view == "KYC Investigator Dashboard":
                     "Reason_Code": "FIN-2026-SCAMCENTERS / Synthetic Identity",
                 })
                 st.toast(f"{selected_cust} escalated to SAR and logged for audit.")
-        with action_col2:
+        wwith action_col2:
             if st.button("✅ Clear & Suppress False Positive", use_container_width=True):
                 st.session_state.audit_log.append({
                     "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -243,7 +247,8 @@ elif view == "KYC Investigator Dashboard":
                     "Decision": "Cleared (False Positive)",
                     "Reason_Code": "Verified Biometric Integrity",
                 })
-                st.toast(f"{selected_cust} cleared and logged for audit.")
+                st.session_state.cleared_customers.add(selected_cust)
+                st.toast(f"{selected_cust} cleared and removed from the alert queue.")
 
     st.divider()
     st.subheader(f"Transaction History for {selected_cust}")
