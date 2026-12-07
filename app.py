@@ -225,7 +225,7 @@ elif view == "KYC Investigator Dashboard":
         st.markdown("**Human-in-the-Loop Disposition**")
         action_col1, action_col2 = st.columns(2)
         with action_col1:
-            if st.button("🚨 Escalate to SAR (FIN-2026-SCAMCENTERS)", use_container_width=True, type="primary"):
+            if st.button("🚨 Escalate to SAR", use_container_width=True, type="primary"):
                 st.session_state.audit_log.append({
                     "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     "Customer_ID": selected_cust,
